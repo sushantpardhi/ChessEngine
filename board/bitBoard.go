@@ -1,148 +1,5 @@
 package board
 
-import "fmt"
-
-// PrintBitboard prints a bitboard in a human-readable format.
-func PrintBoard(p *Position) {
-	for rank := 7; rank >= 0; rank-- {
-		for file := 0; file < 8; file++ {
-
-			square := rank*8 + file
-			mask := uint64(1) << square
-
-			switch {
-			case p.WhitePawn&mask != 0:
-				fmt.Print("P ")
-			case p.WhiteKnight&mask != 0:
-				fmt.Print("N ")
-			case p.WhiteBishop&mask != 0:
-				fmt.Print("B ")
-			case p.WhiteRook&mask != 0:
-				fmt.Print("R ")
-			case p.WhiteQueen&mask != 0:
-				fmt.Print("Q ")
-			case p.WhiteKing&mask != 0:
-				fmt.Print("K ")
-
-			case p.BlackPawn&mask != 0:
-				fmt.Print("p ")
-			case p.BlackKnight&mask != 0:
-				fmt.Print("n ")
-			case p.BlackBishop&mask != 0:
-				fmt.Print("b ")
-			case p.BlackRook&mask != 0:
-				fmt.Print("r ")
-			case p.BlackQueen&mask != 0:
-				fmt.Print("q ")
-			case p.BlackKing&mask != 0:
-				fmt.Print("k ")
-
-			default:
-				fmt.Print(". ")
-			}
-		}
-		fmt.Println()
-	}
-}
-
-// Define constants for each square on the chessboard using iota.
-// The squares are labeled from A1 to H8, where A1 is the least significant bit (LSB) and H8 is the most significant bit (MSB).
-// The squares are ordered in a way that A1 is 0, B1 is 1, ..., H8 is 63.
-// This allows us to easily reference each square by its name in the code, and the corresponding bitboard representation can be used for various chess algorithms.
-const (
-	A1 = iota
-	B1
-	C1
-	D1
-	E1
-	F1
-	G1
-	H1
-
-	A2
-	B2
-	C2
-	D2
-	E2
-	F2
-	G2
-	H2
-
-	A3
-	B3
-	C3
-	D3
-	E3
-	F3
-	G3
-	H3
-
-	A4
-	B4
-	C4
-	D4
-	E4
-	F4
-	G4
-	H4
-
-	A5
-	B5
-	C5
-	D5
-	E5
-	F5
-	G5
-	H5
-
-	A6
-	B6
-	C6
-	D6
-	E6
-	F6
-	G6
-	H6
-
-	A7
-	B7
-	C7
-	D7
-	E7
-	F7
-	G7
-	H7
-
-	A8
-	B8
-	C8
-	D8
-	E8
-	F8
-	G8
-	H8
-)
-
-type Position struct {
-	WhitePawn   uint64
-	WhiteKnight uint64
-	WhiteBishop uint64
-	WhiteRook   uint64
-	WhiteQueen  uint64
-	WhiteKing   uint64
-
-	BlackPawn   uint64
-	BlackKnight uint64
-	BlackBishop uint64
-	BlackRook   uint64
-	BlackQueen  uint64
-	BlackKing   uint64
-
-	WhitePieces uint64
-	BlackPieces uint64
-	Occupied    uint64
-}
-
 // UpdateOccupancy updates the occupancy bitboards based on the individual piece bitboards.
 // This function should be called whenever a piece is moved, captured, or added to the position to ensure that the occupancy bitboards are accurate and reflect the current state of the board.
 func (p *Position) UpdateOccupancy() {
@@ -228,4 +85,10 @@ func NewGame() *Position {
 	p.UpdateOccupancy()
 
 	return p
+}
+
+func StartNewGame() {
+	pos := NewGame()
+
+	PrintBoard(pos)
 }
