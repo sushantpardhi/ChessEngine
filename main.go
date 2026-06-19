@@ -1,7 +1,14 @@
 package main
 
-import "basicEngine/board"
+import (
+	"basicEngine/attacks"
+	"basicEngine/board"
+)
 
 func main() {
-	board.StartNewGame()
+	kingAttacks := attacks.PreComputeKingAttacks()
+
+	for _, attack := range kingAttacks {
+		board.PrintBitboard(attack)
+	}
 }

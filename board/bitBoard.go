@@ -90,5 +90,5 @@ func NewGame() *Position {
 func StartNewGame() {
 	pos := NewGame()
 
-	PrintBoard(pos)
+	PrintBitboard(pos.Occupied)
 }
