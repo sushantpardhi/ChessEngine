@@ -27,7 +27,7 @@ func GenerateKnightAttacks(square int) uint64 {
 
 			// Calculate the target square index
 			sq := targetRank*8 + targetFile
-			attacks |= 1 << sq
+			attacks |= (uint64(1) << sq)
 		}
 	}
 

@@ -19,7 +19,7 @@ func GenerateKingAttacks(square int) uint64 {
 		if targetRank >= 0 && targetRank < 8 && targetFile >= 0 && targetFile < 8 {
 			// Calculate the target square index
 			sq := targetRank*8 + targetFile
-			attacks |= 1 << sq
+			attacks |= (uint64(1) << sq)
 		}
 	}
 
