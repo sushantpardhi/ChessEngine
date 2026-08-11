@@ -77,3 +77,11 @@ const (
 	G8
 	H8
 )
+
+// Castling rights bitmask constants.
+const (
+	CastleWhiteKingSide  uint8 = 1 << 0
+	CastleWhiteQueenSide uint8 = 1 << 1
+	CastleBlackKingSide  uint8 = 1 << 2
+	CastleBlackQueenSide uint8 = 1 << 3
+)

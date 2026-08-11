@@ -82,13 +82,11 @@ func NewGame() *Position {
 	// Black King
 	p.BlackKing = (1 << E8)
 
+	p.EnPassantSquare = -1
+	p.CastlingRights = CastleWhiteKingSide | CastleWhiteQueenSide | CastleBlackKingSide | CastleBlackQueenSide
+	p.SideToMove = 0
+
 	p.UpdateOccupancy()
 
 	return p
-}
-
-func StartNewGame() {
-	pos := NewGame()
-
-	PrintBitboard(pos.Occupied)
 }

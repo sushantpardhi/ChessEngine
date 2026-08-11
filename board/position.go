@@ -18,4 +18,11 @@ type Position struct {
 	WhitePieces uint64
 	BlackPieces uint64
 	Occupied    uint64
+
+	// EnPassantSquare is the target square for an en passant capture, or -1 if none.
+	EnPassantSquare int
+	// CastlingRights is a bitmask of remaining castling rights.
+	CastlingRights uint8
+	// SideToMove is 0 for White and 1 for Black.
+	SideToMove uint8
 }
